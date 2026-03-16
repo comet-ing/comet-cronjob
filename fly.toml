@@ -1,0 +1,19 @@
+app = "comet-cronjob"
+
+primary_region = "iad" # Change to your preferred Fly region (e.g. "ams", "sjc")
+
+[build]
+  # Uses the Dockerfile in the repo root by default.
+
+[deploy]
+  # For cron-style jobs, we typically run to completion and exit.
+  strategy = "immediate"
+
+[processes]
+  # Single process that just runs the cron script once and exits.
+  cron = "bash /app/comet_prod_cron.sh"
+
+# No HTTP services are required for this cron job. If Fly complains about
+# missing services you can add a dummy internal service, but for Machines +
+# fly cron this file is usually sufficient.
+
